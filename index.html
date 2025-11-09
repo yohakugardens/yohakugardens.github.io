@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Yohaku Gardens – Designing spaces for life’s pauses and thresholds.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yohaku Gardensは、日本の余白の美学を軸に、人生の“ひと息”と“節目”のための庭と外部空間をデザインするリモートガーデンスタジオです。世界中からオンラインでご依頼いただけます。">
+  <style>
+    /* ベース */
+    :root {
+      --bg: #f7f5f2;
+      --fg: #1f1f1f;
+      --accent: #4a6b5a;
+      --accent-soft: #9fb3a4;
+      --line: #e0ddd7;
+      --font-ja: -apple-system, BlinkMacSystemFont, system-ui, -system-ui, sans-serif;
+      --font-en: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-ja);
+      color: var(--fg);
+      background-color: #ffffff;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    /* レイアウト */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background-color: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+    .brand {
+      font-size: 18px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .brand span {
+      font-weight: 600;
+    }
+    .tagline-mini {
+      font-size: 10px;
+      opacity: 0.7;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+      padding: 0;
+      margin: 0;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    nav a {
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+    }
+    nav a:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    /* ヒーロー */
+    .hero {
+      padding: 40px 0 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr);
+      gap: 32px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-title-en {
+      font-family: var(--font-en);
+      font-size: 18px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+    .hero-title-main {
+      font-size: 26px;
+      font-weight: 500;
+      margin: 0 0 10px;
+    }
+    .hero-title-sub {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 14px;
+    }
+    .hero-text {
+      font-size: 13px;
+      color: #444;
+    }
+    .hero-badge {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-soft);
+      font-size: 10px;
+      color: #666;
+      margin-bottom: 10px;
+      gap: 6px;
+      align-items: center;
+    }
+    .hero-badge span.dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      display: inline-block;
+    }
+    .hero-side {
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      padding: 14px 14px 10px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 11px;
+    }
+    .hero-side-title {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #777;
+    }
+    .hero-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .hero-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .hero-list li::before {
+      content: "—";
+      color: var(--accent);
+      margin-top: -1px;
+    }
+    .hero-note {
+      font-size: 10px;
+      color: #777;
+    }
+
+    /* セクション共通 */
+    section {
+      padding: 32px 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    h2 {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 0 0 14px;
+      color: #222;
+    }
+    .section-subtitle {
+      font-size: 11px;
+      color: #777;
+      margin-bottom: 12px;
+    }
+
+    /* サービス */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      font-size: 11px;
+    }
+    .service-card {
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      padding: 12px 11px 10px;
+      background-color: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .service-label {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #888;
+    }
+    .service-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+    .service-for {
+      font-size: 10px;
+      color: #777;
+    }
+    .service-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 3px;
+    }
+    .service-list li::before {
+      content: "・";
+      margin-right: 2px;
+    }
+    .service-note {
+      font-size: 9px;
+      color: #999;
+      margin-top: 4px;
+    }
+
+    /* ポートフォリオ */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      font-size: 10px;
+    }
+    .project-card {
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      padding: 10px 9px 8px;
+      background-color: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .project-label {
+      font-size: 8px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #999;
+    }
+    .project-title {
+      font-size: 11px;
+      font-weight: 500;
+      color: #333;
+    }
+    .project-loc {
+      font-size: 9px;
+      color: #777;
+    }
+    .project-image {
+      margin: 4px 0 2px;
+      border-radius: 8px;
+      border: 1px solid #eee;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      color: #aaa;
+      font-style: italic;
+    }
+    .project-text {
+      font-size: 9px;
+      color: #555;
+    }
+
+    /* プロセス */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 9px;
+    }
+    .process-step {
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      padding: 8px 7px 6px;
+      background-color: #faf9f6;
+    }
+    .process-step-title {
+      font-size: 9px;
+      font-weight: 500;
+      margin-bottom: 2px;
+      color: var(--accent);
+    }
+    .process-step-num {
+      font-size: 8px;
+      color: #999;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* プロフィール */
+    .profile-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 2.3fr) minmax(220px, 1.7fr);
+      gap: 20px;
+      font-size: 10px;
+    }
+    .profile-title {
+      font-size: 11px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .profile-sub {
+      font-size: 9px;
+      color: #777;
+      margin-bottom: 6px;
+    }
+    .profile-en {
+      font-size: 9px;
+      color: #666;
+      border-top: 1px solid var(--line);
+      padding-top: 6px;
+      margin-top: 4px;
+    }
+
+    /* お問い合わせ */
+    .contact-text {
+      font-size: 10px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+    .contact-box {
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      padding: 10px 10px 8px;
+      font-size: 10px;
+      display: grid;
+      gap: 4px;
+      background-color: #faf9f6;
+    }
+    .contact-note {
+      font-size: 8px;
+      color: #999;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px 20px;
+      font-size: 8px;
+      color: #999;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* レスポンシブ */
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .services-grid,
+      .projects-grid,
+      .process-steps,
+      .profile-wrap {
+        grid-template-columns: 1fr;
+      }
+      nav ul {
+        gap: 12px;
+        font-size: 9px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .hero-title-main {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav-inner">
+    <div>
+      <div class="brand"><span>Yohaku Gardens</span></div>
+      <div class="tagline-mini">Designing spaces for life’s pauses and thresholds.</div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#profile">Profile</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="about">
+    <div>
+      <div class="hero-title-en">YOHÁKU GARDENS</div>
+      <h1 class="hero-title-main">Designing spaces for life’s pauses and thresholds.</h1>
+      <div class="hero-title-sub">Yohaku Gardens ― 人生の“ひと息”と“節目”のための空間をデザインする。</div>
+      <p class="hero-text">
+        Yohaku Gardensは、日本の「余白」の美学を軸に、暮らしや旅のなかに静かに呼吸できる
+        庭と外部空間をつくるリモートガーデンスタジオです。<br>
+        個人邸宅、ヴィラ、ホテル、店舗、共有スペースなどを対象に、拠点に縛られないオンライン設計と、
+        各地の施工パートナーとの協働による遠隔監修を行います。
+      </p>
+      <div class="hero-badge">
+        <span class="dot"></span>
+        JAPAN-BASED / WORKING WORLDWIDE / REMOTE-FIRST STUDIO
+      </div>
+    </div>
+    <aside class="hero-side">
+      <div class="hero-side-title">WHAT WE DESIGN</div>
+      <ul class="hero-list">
+        <li>静かに“ひと息”つける中庭・テラス・ルーフトップ</li>
+        <li>人生の節目（新居開設・開業・リブランディング）に寄り添う庭</li>
+        <li>和の感性と各地の気候・文化を重ねたハイブリッドガーデン</li>
+        <li>ローカル施工チームと連携する海外プロジェクトの設計と監修</li>
+      </ul>
+      <div class="hero-note">
+        ※施工は各地域の施工会社と連携し、Yohaku Gardensは設計・世界観・ディテール監修に特化します。
+      </div>
+    </aside>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h2>SERVICES</h2>
+    <div class="section-subtitle">3つのプランで、「余白」のある庭づくりを柔らかくサポートします。</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-label">PLAN 01</div>
+        <div class="service-title">Garden Concept Plan</div>
+        <div class="service-for">小さな余白をつくる、はじめの一歩に。</div>
+        <ul class="service-list">
+          <li>オンラインヒアリング（約60分）</li>
+          <li>コンセプトキーワード＆世界観ボード</li>
+          <li>ラフレイアウト（1案）</li>
+          <li>基本の色・素材・植栽の方向性</li>
+        </ul>
+        <div class="service-note">個人邸・ベランダ・小さな中庭など向け。</div>
+      </div>
+      <div class="service-card">
+        <div class="service-label">PLAN 02</div>
+        <div class="service-title">Signature Garden Design</div>
+        <div class="service-for">本格的な庭・外部空間を整えたい方へ。</div>
+        <ul class="service-list">
+          <li>詳細ヒアリングと複数回のオンライン打合せ</li>
+          <li>平面図（縮尺入り）＋植栽計画</li>
+          <li>マテリアル・照明・水景などの提案</li>
+          <li>イメージパースまたは3Dビジュアル</li>
+          <li>施工会社向け設計意図シート</li>
+        </ul>
+        <div class="service-note">個人邸、新築・リノベ、サロン、ヴィラ、飲食店、スモールホテルなど。</div>
+      </div>
+      <div class="service-card">
+        <div class="service-label">PLAN 03</div>
+        <div class="service-title">Global Remote Art Direction</div>
+        <div class="service-for">海外・ブランド案件のための遠隔監修。</div>
+        <ul class="service-list">
+          <li>図面・仕様のレビューと日本的ディテール提案</li>
+          <li>施工中写真・動画へのフィードバック</li>
+          <li>代替案・調整案のオンライン提案</li>
+          <li>ローカル施工チームとの連携サポート</li>
+        </ul>
+        <div class="service-note">ホテル・ブランド空間・海外案件向け。月額または案件単位で設定。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio">
+    <h2>PORTFOLIO</h2>
+    <div class="section-subtitle">Concept Works – 日本の余白と各地の気候・文化を重ねたサンプルプロジェクト。</div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-label">CONCEPT 01</div>
+        <div class="project-title">Nordic Light × Kyoto Court</div>
+        <div class="project-loc">北欧 湖畔ヴィラ中庭（想定）</div>
+        <div class="project-image">
+          AI or render image here – white, wood, stone, soft green.
+        </div>
+        <div class="project-text">
+          白壁と木と石だけで構成した小さな中庭。北欧の柔らかな光と、京都の路地の陰影感を重ね、
+          3色以内の静かなパレットで「一日の途中に立ち寄る余白」をつくる。
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-label">CONCEPT 02</div>
+        <div class="project-title">Desert Zen Retreat</div>
+        <div class="project-loc">中東 プライベートヴィラ（想定）</div>
+        <div class="project-image">
+          AI or render image here – sand, dark stone, shallow water, night lights.
+        </div>
+        <div class="project-text">
+          砂利と大判石、耐乾性植栽、浅い水盤と陰影ライティングで構成する「砂漠の禅庭」。
+          過度に和を主張せず、間と影で静けさを翻訳する。
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-label">CONCEPT 03</div>
+        <div class="project-title">Sky Ma Garden</div>
+        <div class="project-loc">シンガポール 高層コンド屋上（想定）</div>
+        <div class="project-image">
+          AI or render image here – rooftop deck, greenery islands, city skyline.
+        </div>
+        <div class="project-text">
+          デッキ、石、熱帯植栽を間（Ma）のリズムで配置し、都市の喧騒から一段だけ距離をとる空中庭園。
+          日常の合間に、立ち止まれる細長い余白を用意する。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <h2>PROCESS</h2>
+    <div class="section-subtitle">すべてオンラインで完結。拠点を問わず進行できるフローです。</div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="process-step-num">STEP 01</div>
+        <div class="process-step-title">Inquiry</div>
+        <p>お問い合わせフォームから、場所・用途・ご希望の雰囲気・ご予算感などをお知らせください。</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">STEP 02</div>
+        <div class="process-step-title">Online Talk</div>
+        <p>オンラインヒアリングで、暮らし方・ブランドストーリー・大切にしたい余白を一緒に整理します。</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">STEP 03</div>
+        <div class="process-step-title">Design</div>
+        <p>コンセプトボード、図面、植栽・マテリアル案、イメージビジュアルを作成し、数回の対話で調整します。</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">STEP 04</div>
+        <div class="process-step-title">Collaborate</div>
+        <p>現地施工会社と連携しながら、必要に応じて遠隔監修を行い、完成まで世界観を伴走します。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profile -->
+  <section id="profile">
+    <h2>PROFILE</h2>
+    <div class="section-subtitle">感覚の余白を、形にする人。</div>
+    <div class="profile-wrap">
+      <div>
+        <div class="profile-title">Founder / Garden Designer</div>
+        <div class="profile-sub">Yohaku Gardens 代表。</div>
+        <p>
+          「人が深呼吸できる ‘間’ をどう風景でつくるか」をテーマに、
+          住まい、宿泊施設、店舗などの庭・外部空間をデザイン。
+          日本の庭園文化や自然観をベースにしながら、北欧、地中海、砂漠都市、アジアの高密度都市など、
+          異なる環境との“掛け合わせ”を探求している。
+        </p>
+        <p>
+          光と影、石や木の質感、風や音、季節のにおいといった小さな要素を丁寧に組み合わせ、
+          過剰な装飾ではなく「余白」を立ち上げることを重視。
+        </p>
+        <p>
+          フルリモートのワークフローを採用し、国内外の建築家やランドスケープチームと協働。
+          コンセプト設計から図面、植栽計画、マテリアル提案、遠隔監修までを行う。
+        </p>
+      </div>
+      <div>
+        <p class="profile-en">
+          <strong>Founder / Garden Designer – Yohaku Gardens</strong><br>
+          A remote-first studio rooted in Japanese aesthetics, designing calm outdoor spaces
+          for life’s pauses and thresholds. Collaborates with local partners worldwide to
+          deliver concept design, layouts, planting schemes, material palettes, and remote art direction.
+          AI tools are used as creative partners for ideation and multilingual communication,
+          while final decisions remain guided by a careful human eye.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>CONTACT</h2>
+    <div class="section-subtitle">まずは「こんな余白がほしい」という言葉からで構いません。</div>
+    <p class="contact-text">
+      国内外問わずオンラインでご相談を承ります。<br>
+      下記の項目を添えてメールまたはフォーム（実装予定）よりお知らせください。
+    </p>
+    <div class="contact-box">
+      <div>・お名前 / ご所属（任意）</div>
+      <div>・計画地（国・都市）</div>
+      <div>・対象（個人邸 / ヴィラ / ホテル / 店舗 / オフィス / その他）</div>
+      <div>・ご希望の時期・スケジュール感</div>
+      <div>・だいたいのご予算感</div>
+      <div>・「どんな余白や節目のための庭にしたいか」という一言</div>
+      <div class="contact-note">
+        ※ここに実際のメールアドレスやお問い合わせフォームURLを追記してください。<br>
+        ※英語でのご相談も可能です。
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>© Yohaku Gardens. All rights reserved.</div>
+  <div>Remote-first Japanese garden & space design studio.</div>
+</footer>
+</body>
+</html>
